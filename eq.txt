@@ -1,0 +1,25 @@
+#first create an ec2 instance and after creating that instance download airflow and neccesary libraries like ,
+s3fs,pandas,apache-airflow,
+connecting your ec2 to your local machine will create a amazon linux env .(connection through ssh client).
+then airflow standalone will run your airflow on your ec2 machine ,
+login through your admin and password provied by the airflow .
+
+also create an s3 bucket so that your twitter extracted get stored in the bucket and after the trransformation of the data also get stored in the s3 bucket 
+
+
+airflow pipeline:
+
+data extraction--->data transformation---->data loading in s3 bucket \.
+(s3 bucket stored)                           (stored in s3 bucket)
+
+also connect your local files to your ec2 machines which will make the whole process seamless(optional).
+
+if your airflow ui does not show your dags , search and edit the security outbound and inbound rules for your instances and change that accordingly.
+change tcp to all traffic and also give access to your my ip option.
+
+after that you should be able to see your DAG in the server .
+
+also from your ec2 instance give per ission to your s3 bucket by creating a IAM role or using a new one entirely.
+
+NOTE:-
+PLEASE USE YOUR ACCESS KEYS AND API KEYS AND DONT TRY COPY AS THEY WOULD BE EXPIRED.
